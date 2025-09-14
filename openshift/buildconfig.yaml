@@ -1,0 +1,23 @@
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: java-app-build
+  labels:
+    app: java-app
+spec:
+  source:
+    git:
+      uri: "https://github.com/karthic893/openshift-project-.git"
+      ref: main   # adjust if your branch is not main
+    contextDir: .
+  strategy:
+    sourceStrategy:
+      from:
+        kind: ImageStreamTag
+        name: openjdk-11:latest
+        namespace: openshift
+  output:
+    to:
+      kind: ImageStreamTag
+      name: java-app:latest
+

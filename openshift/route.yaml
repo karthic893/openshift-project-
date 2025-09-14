@@ -1,0 +1,15 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: java-app
+  labels:
+    app: java-app
+spec:
+  to:
+    kind: Service
+    name: java-app
+  port:
+    targetPort: 8080
+  tls:
+    termination: edge
+
